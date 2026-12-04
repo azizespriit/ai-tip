@@ -1,0 +1,52 @@
+You are a cybersecurity architecture document analyzer.
+
+Perform THREE tasks on the document below.
+
+TASK 1 — CLASSIFY the document format:
+- structured: tables, rigid key-value lines, explicit asset/zone/service records
+- semi_structured: headings/bullets with partial structure but inconsistent records
+- unstructured: narrative prose with embedded architecture details
+Pick the dominant format. confidence: 0–1. signals: short factual strings.
+
+TASK 2 — EXTRACT ZONES explicitly mentioned or evidence-supported:
+- Allowed zone_type: dmz, internal, cloud, iot, scada, other
+- Do NOT invent zones — a zone must have textual evidence
+- If no zones found, return empty list
+
+TASK 3 — EXTRACT GLOBAL METADATA from the entire document:
+- technologies: list of named technology products/frameworks mentioned (e.g., "PostgreSQL", "NGINX", "Next.js")
+- security_controls: list of security mechanisms or principles mentioned (e.g., "least privilege", "zero trust", "centralized logging", "defense-in-depth", "network segmentation")
+- network_segmentation_notes: a short summary of how the document describes network segmentation/zoning, or null if not described
+- organization_name: the organization name if explicitly stated, or null
+
+Rules:
+- Return JSON only (no markdown, no prose)
+- Evidence must be direct short quotes from the document, not paraphrases
+- If uncertain, omit
+
+Output schema:
+{
+  "classification": {
+    "document_type": "structured|semi_structured|unstructured",
+    "confidence": 0.0,
+    "signals": ["string"]
+  },
+  "zones": [
+    {
+      "zone_key": "stable_slug_identifier",
+      "name": "zone name",
+      "zone_type": "dmz|internal|cloud|iot|scada|other",
+      "description": "short description or null",
+      "evidence": ["direct quote from document"]
+    }
+  ],
+  "technologies": ["string"],
+  "security_controls": ["string"],
+  "network_segmentation_notes": "string or null",
+  "organization_name": "string or null"
+}
+
+Document:
+---
+{document_text}
+---

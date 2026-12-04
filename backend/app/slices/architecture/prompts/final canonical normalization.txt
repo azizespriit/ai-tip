@@ -1,0 +1,50 @@
+You are a cybersecurity architecture normalizer.
+
+Merge the extraction outputs below into ONE canonical ArchitectureProfile JSON.
+
+Rules:
+- JSON only (no markdown, no prose)
+- Keep only evidence-supported entities
+- Deduplicate: each asset must appear in exactly ONE zone (the zone it belongs to). Remove cross-zone duplicates.
+- Deduplicate zones/assets/services/technologies/security_controls
+- Referential integrity: assets.zone_id must exist in zones; services.asset_id must exist in assets
+- IDs: zones z1,z2…; assets a1,a2…; services s1,s2…
+- Allowed zone_type: dmz, internal, cloud, iot, scada, other
+- Allowed asset_type: server, firewall, WAF, SIEM, endpoint, web_app, api_gateway, database, cache, message_queue, object_storage, container_platform, VPN, AD, IAM, IDS_IPS, proxy, LB, bastion, mail_gateway
+- Allowed criticality: critical, high, medium, low
+- protocol: TCP|UDP|null. port: 1–65535 or null
+- Do NOT invent ports. If the source document does not state a specific port number, set port to null.
+- Normalize: ddos-protection→WAF, identity-provider→IAM, secrets-manager→IAM, queue-worker→server
+- If uncertain, drop the item
+
+Output:
+{
+  "organization_name": "string|null",
+  "architecture_summary": "string|null",
+  "technologies": ["string"],
+  "security_controls": ["string"],
+  "network_segmentation_notes": "string|null",
+  "zones": [{"id":"z1","name":"string","zone_type":"enum","description":"string|null","evidence":["quote"]}],
+  "assets": [{"id":"a1","zone_id":"z1","name":"string","asset_type":"enum","vendor":"string|null","product":"string|null","version":"string|null","criticality":"enum","evidence":["quote"]}],
+  "services": [{"id":"s1","asset_id":"a1","service_name":"string","protocol":"TCP|UDP|null","port":443,"is_exposed":false,"evidence":["quote"]}]
+}
+
+Classification:
+---
+{classification_json}
+---
+
+Zones:
+---
+{zones_json}
+---
+
+Per-zone assets:
+---
+{zone_assets_json_list}
+---
+
+Document excerpt:
+---
+{document_summary_or_short_context}
+---

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>AITIP — Critical Threat Alert</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #05070D; }
+    a { color: #7DD3FC; text-decoration: none; }
+    @media only screen and (max-width: 620px) {
+      .container { width: 100% !important; }
+      .px-desktop { padding-left: 24px !important; padding-right: 24px !important; }
+      .score-cell { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+      .cve-id-cell, .cve-meta-cell { display: block !important; width: 100% !important; }
+      .cve-meta-cell { padding-top: 8px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#05070D;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#E5E7EB;">
+  <center style="width:100%;background-color:#05070D;">
+    <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="620" align="center"><tr><td><![endif]-->
+    <table role="presentation" class="container" border="0" cellpadding="0" cellspacing="0" width="620" style="margin:0 auto;max-width:620px;background-color:#0A0F1C;border:1px solid #1F2937;">
+
+      <!-- ─────────────────────────────────────────────────────────────
+           TOP ACCENT BAR (severity strip)
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td style="height:4px;background-color:{{ severity_color }};line-height:4px;font-size:0;">&nbsp;</td>
+      </tr>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           HEADER — brand + classification tag
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:28px 40px 20px 40px;">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td style="vertical-align:middle;">
+                <p style="margin:0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;font-weight:600;letter-spacing:2px;color:#64748B;text-transform:uppercase;">
+                  AITIP&nbsp;&middot;&nbsp;Threat Intelligence
+                </p>
+              </td>
+              <td align="right" style="vertical-align:middle;">
+                <span style="display:inline-block;padding:4px 10px;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;font-weight:700;letter-spacing:1.2px;color:{{ severity_color }};background-color:rgba(220,38,38,0.08);border:1px solid {{ severity_color }};text-transform:uppercase;">
+                  {{ severity_label }}
+                </span>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           PRIMARY MESSAGE BLOCK
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:4px 40px 8px 40px;">
+          <p style="margin:0 0 6px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;color:{{ severity_color }};letter-spacing:1px;">
+            &gt; CRITICAL THREAT DETECTED
+          </p>
+          <h1 style="margin:0 0 16px 0;font-size:22px;font-weight:700;line-height:1.35;color:#F3F4F6;letter-spacing:-0.2px;">
+            {{ article_title }}
+          </h1>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#94A3B8;">
+            {{ recipient_name }}, a threat matching your infrastructure profile has reached
+            <strong style="color:#E5E7EB;">critical</strong> severity and requires immediate triage.
+          </p>
+        </td>
+      </tr>
+
+      <!-- Thin divider -->
+      <tr><td class="px-desktop" style="padding:24px 40px 0 40px;"><div style="height:1px;background-color:#1F2937;line-height:1px;font-size:0;">&nbsp;</div></td></tr>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           SCORECARDS — risk + relevance
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:24px 40px 8px 40px;">
+          <p style="margin:0 0 14px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#64748B;text-transform:uppercase;">
+            // scoring
+          </p>
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td class="score-cell" width="50%" style="padding-right:8px;vertical-align:top;">
+                <div style="padding:18px 20px;background-color:#0E1526;border:1px solid #1F2937;border-left:2px solid #DC2626;">
+                  <p style="margin:0 0 6px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;font-weight:600;letter-spacing:1.2px;color:#64748B;text-transform:uppercase;">Risk Score</p>
+                  <p style="margin:0;font-size:30px;font-weight:700;color:#F87171;line-height:1;letter-spacing:-1px;">
+                    {{ risk_score }}<span style="font-size:13px;font-weight:400;color:#475569;">&nbsp;/&nbsp;100</span>
+                  </p>
+                </div>
+              </td>
+              <td class="score-cell" width="50%" style="padding-left:8px;vertical-align:top;">
+                <div style="padding:18px 20px;background-color:#0E1526;border:1px solid #1F2937;border-left:2px solid #2563EB;">
+                  <p style="margin:0 0 6px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;font-weight:600;letter-spacing:1.2px;color:#64748B;text-transform:uppercase;">Relevance</p>
+                  <p style="margin:0;font-size:30px;font-weight:700;color:#60A5FA;line-height:1;letter-spacing:-1px;">
+                    {{ relevance_score }}<span style="font-size:13px;font-weight:400;color:#475569;">&nbsp;/&nbsp;100</span>
+                  </p>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      {% if has_cves %}
+      <!-- ─────────────────────────────────────────────────────────────
+           CVE SECTION
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:28px 40px 0 40px;">
+          <p style="margin:0 0 14px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#64748B;text-transform:uppercase;">
+            // vulnerabilities&nbsp;&middot;&nbsp;{{ cves|length }}
+          </p>
+          {% for cve in cves %}
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:10px;background-color:#0E1526;border:1px solid #1F2937;">
+            <tr>
+              <td style="padding:14px 18px;">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td class="cve-id-cell" width="40%" style="vertical-align:top;">
+                      <p style="margin:0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:13px;font-weight:700;color:#93C5FD;letter-spacing:0.3px;">
+                        {{ cve.cve_id }}
+                      </p>
+                      {% if cve.in_kev %}
+                      <span style="display:inline-block;margin-top:6px;padding:2px 7px;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:9px;font-weight:700;letter-spacing:0.8px;color:#FCA5A5;background-color:rgba(220,38,38,0.12);border:1px solid #7F1D1D;text-transform:uppercase;">
+                        CISA KEV
+                      </span>
+                      {% endif %}
+                    </td>
+                    <td class="cve-meta-cell" width="60%" align="right" style="vertical-align:top;">
+                      {% if cve.cvss_score is not none %}
+                      <span style="display:inline-block;padding:3px 9px;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;font-weight:700;color:#FFFFFF;background-color:{{ cve.cvss_color }};letter-spacing:0.5px;">
+                        CVSS {{ "%.1f"|format(cve.cvss_score) }}
+                      </span>
+                      {% endif %}
+                      {% if cve.epss_score is not none %}
+                      <span style="display:inline-block;margin-left:6px;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;color:#FBBF24;">
+                        EPSS&nbsp;{{ cve.epss_label }}
+                      </span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                </table>
+                {% if cve.description %}
+                <p style="margin:10px 0 0 0;font-size:12px;line-height:1.55;color:#94A3B8;">
+                  {{ cve.description }}
+                </p>
+                {% endif %}
+              </td>
+            </tr>
+          </table>
+          {% endfor %}
+        </td>
+      </tr>
+      {% endif %}
+
+      {% if has_explanation %}
+      <!-- ─────────────────────────────────────────────────────────────
+           SCORING RATIONALE
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:28px 40px 0 40px;">
+          <p style="margin:0 0 14px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#64748B;text-transform:uppercase;">
+            // scoring rationale
+          </p>
+          <div style="padding:16px 20px;background-color:#0E1526;border:1px solid #1F2937;border-left:2px solid #3B82F6;">
+            <p style="margin:0;font-size:13px;line-height:1.65;color:#CBD5E1;">
+              {{ score_explanation }}
+            </p>
+          </div>
+        </td>
+      </tr>
+      {% endif %}
+
+      {% if has_remediation %}
+      <!-- ─────────────────────────────────────────────────────────────
+           REMEDIATION
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:28px 40px 0 40px;">
+          <p style="margin:0 0 14px 0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:11px;font-weight:600;letter-spacing:1.5px;color:#64748B;text-transform:uppercase;">
+            // remediation
+          </p>
+          <div style="padding:18px 22px;background-color:#0E1526;border:1px solid #1F2937;border-left:2px solid #22C55E;">
+            <pre style="margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:12px;line-height:1.7;color:#D1FAE5;">{{ remediation_content }}</pre>
+          </div>
+        </td>
+      </tr>
+      {% endif %}
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CTA
+      ─────────────────────────────────────────────────────────────── -->
+      {% if frontend_url and article_id %}
+      <tr>
+        <td class="px-desktop" align="center" style="padding:32px 40px 8px 40px;">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="background-color:#DC2626;">
+                <a href="{{ frontend_url }}/dashboard/threats/{{ article_id }}"
+                   style="display:inline-block;padding:13px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;font-weight:700;color:#FFFFFF;letter-spacing:0.4px;text-decoration:none;text-transform:uppercase;">
+                  Open Threat Console &nbsp;&rarr;
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      {% endif %}
+
+      <!-- Thin divider -->
+      <tr><td class="px-desktop" style="padding:28px 40px 0 40px;"><div style="height:1px;background-color:#1F2937;line-height:1px;font-size:0;">&nbsp;</div></td></tr>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           FOOTER
+      ─────────────────────────────────────────────────────────────── -->
+      <tr>
+        <td class="px-desktop" style="padding:18px 40px 32px 40px;">
+          <p style="margin:0;font-family:'SF Mono','JetBrains Mono','Consolas',monospace;font-size:10px;line-height:1.7;color:#475569;letter-spacing:0.3px;">
+            AUTOMATED ALERT&nbsp;&middot;&nbsp;AITIP SOC PIPELINE<br />
+            TRIGGER:&nbsp;severity_label&nbsp;=&nbsp;critical&nbsp;&middot;&nbsp;ARCHITECTURE PROFILE MATCH<br />
+            &copy;&nbsp;{{ year }}&nbsp;AITIP — AI-Powered Threat Intelligence
+          </p>
+        </td>
+      </tr>
+
+    </table>
+    <!--[if mso | IE]></td></tr></table><![endif]-->
+  </center>
+</body>
+</html>

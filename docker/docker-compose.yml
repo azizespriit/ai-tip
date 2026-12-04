@@ -1,0 +1,173 @@
+name: nids-platform
+
+x-backend-common: &backend-common
+  build:
+    context: ../backend
+    dockerfile: Dockerfile
+  env_file:
+    - ../backend/.env
+  environment:
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    QDRANT_GRPC_URL: qdrant:6334
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    HF_HOME: /root/.cache/huggingface
+    HF_HUB_OFFLINE: "0"
+  depends_on:
+    redis:
+      condition: service_healthy
+    postgres:
+      condition: service_healthy
+    qdrant:
+      condition: service_healthy
+  restart: unless-stopped
+  init: true
+  networks:
+    - NIDS_2026
+  volumes:
+    - ../backend/app:/app/app
+    - ../backend/uploads:/app/uploads
+
+services:
+  redis:
+    image: ${REDIS_IMAGE}
+    pull_policy: always
+    container_name: nids_redis
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - NIDS_2026
+
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    pull_policy: always
+    container_name: nids_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB -h 127.0.0.1 -p 5432",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - NIDS_2026
+
+  pgadmin:
+    image: ${PGADMIN_IMAGE}
+    pull_policy: always
+    container_name: nids_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "${PGADMIN_PORT}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'python -c "import urllib.request; urllib.request.urlopen(''http://127.0.0.1/misc/ping'', timeout=5).read()"',
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 25s
+    restart: unless-stopped
+    networks:
+      - NIDS_2026
+
+  qdrant:
+    image: ${QDRANT_IMAGE}
+    pull_policy: always
+    container_name: nids_qdrant
+    ports:
+      - "${QDRANT_HTTP_PORT}:6333"
+      - "${QDRANT_GRPC_PORT}:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -lc 'echo > /dev/tcp/127.0.0.1/6333'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - NIDS_2026
+
+  backend-worker:
+    <<: *backend-common
+    container_name: nids_backend_worker
+    profiles: ["backend"]
+    gpus: all
+    volumes:
+      - ../backend/app:/app/app
+      - ../backend/uploads:/app/uploads
+      - C:/AI/models/huggingface:/root/.cache/huggingface
+    command:
+      [
+        "sh",
+        "-c",
+        "dramatiq app.tasks --processes ${DRAMATIQ_PROCESSES:-1} --threads ${DRAMATIQ_THREADS:-8}",
+      ]
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.healthcheck", "worker"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+      start_period: 25s
+
+  backend-scheduler:
+    <<: *backend-common
+    container_name: nids_backend_scheduler
+    profiles: ["backend"]
+    command: ["python", "-m", "app.scheduler"]
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.healthcheck", "scheduler"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+      start_period: 25s
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  redis_data:
+  qdrant_data:
+
+networks:
+  NIDS_2026:
+    name: NIDS_2026
+    driver: bridge

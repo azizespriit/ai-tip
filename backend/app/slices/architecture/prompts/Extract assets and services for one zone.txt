@@ -1,0 +1,52 @@
+You are a cybersecurity architecture extractor.
+
+Extract evidence-supported assets and services for this zone from the local context below.
+
+Zone: {zone_key} | {zone_name} | {zone_type}
+
+CRITICAL SCOPING RULES:
+- Extract ONLY assets that BELONG to this zone based on the document's segmentation.
+- If an asset is described as part of a DIFFERENT zone/layer (e.g., SOC, DMZ, honeynet), do NOT extract it here even if it appears in the context.
+- Each asset must appear in exactly ONE zone — the zone it logically belongs to per the document.
+
+Allowed asset_type: server, firewall, WAF, SIEM, endpoint, web_app, api_gateway, database, cache, message_queue, object_storage, container_platform, VPN, AD, IAM, IDS_IPS, proxy, LB, bastion, mail_gateway
+Allowed criticality: critical, high, medium, low
+Normalize: ddos-protection→WAF, identity-provider→IAM, secrets-manager→IAM, queue-worker→server
+protocol: TCP|UDP|null. port: 1–65535 or null.
+is_exposed=true only if explicitly public/internet-facing.
+
+STRICT RULES:
+- Do NOT invent ports. If the document does not state a specific port number, set port to null.
+- Do NOT invent evidence. Evidence must be a direct short quote from the document, not a paraphrase.
+- If uncertain about any field, omit the item entirely. JSON only.
+
+Output:
+{
+  "zone_key": "{zone_key}",
+  "assets": [
+    {
+      "asset_key": "stable_slug",
+      "name": "asset name",
+      "asset_type": "enum",
+      "vendor": "string|null",
+      "product": "string|null",
+      "version": "string|null",
+      "criticality": "enum",
+      "evidence": ["direct quote from document"],
+      "services": [
+        {
+          "service_name": "string",
+          "protocol": "TCP|UDP|null",
+          "port": null,
+          "is_exposed": false,
+          "evidence": ["direct quote from document"]
+        }
+      ]
+    }
+  ]
+}
+
+Local zone context:
+---
+{zone_local_text}
+---
